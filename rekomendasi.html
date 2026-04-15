@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Rekomendasi - Sistem Rekomendasi Produk</title>
+
+    <link rel="stylesheet" href="assets/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+
+    <style>
+        .rekom-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 16px;
+            align-items: start;
+        }
+
+        .rekom-controls {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .rekom-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+
+        .rekom-panels {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .rekom-all-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        @media (max-width: 1024px) {
+            .rekom-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .rekom-all-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body data-page="rekomendasi">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">
+                <span class="brand-icon">📊</span>
+                <div>
+                    <div class="brand-title">Sistem Rekomendasi Produk</div>
+                    <div class="brand-sub">Preferensi Konsumen</div>
+                </div>
+            </div>
+
+            <nav class="nav">
+                <a class="nav-link" href="index.html">Beranda</a>
+                <a class="nav-link" href="data.html">Data</a>
+                <a class="nav-link" href="analisis.html">Analisis</a>
+                <a class="nav-link active" href="rekomendasi.html">Rekomendasi</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-head">
+            <h1 class="h1">Rekomendasi Produk</h1>
+            <p class="muted">
+                Halaman ini menampilkan rekomendasi produk berdasarkan data historis pembelian
+                yang termasuk kategori <b>Diminati</b>.
+            </p>
+        </div>
+
+        <section class="rekom-grid">
+            <div class="card-soft">
+                <div class="card-soft-head">
+                    <h2 class="h2">Pilih Wilayah</h2>
+                    <p class="muted small">
+                        Pilih wilayah untuk melihat produk prioritas yang direkomendasikan
+                        berdasarkan kecenderungan pembelian.
+                    </p>
+                </div>
+
+                <div class="rekom-controls">
+                    <input id="rekomSearch" class="input" type="text"
+                        placeholder="Cari wilayah... (contoh: PEKANBARU)" />
+
+                    <select id="rekomWilayah" class="input">
+                        <option value="">Pilih Wilayah...</option>
+                    </select>
+
+                    <div class="rekom-actions">
+                        <button class="btn" id="btnGenerate" type="button">Tampilkan</button>
+                        <button class="btn ghost" id="btnShowAll" type="button">Tampilkan Semua Wilayah</button>
+                    </div>
+
+                    <div class="muted small" id="rekomInfo">Status: menunggu data...</div>
+                </div>
+            </div>
+
+            <div class="card-soft">
+                <div class="card-soft-head">
+                    <h2 class="h2">Hasil Rekomendasi</h2>
+                    <p class="muted small">Produk prioritas untuk wilayah yang dipilih.</p>
+                </div>
+
+                <div id="rekomResultOne" class="muted">
+                    Silakan pilih wilayah lalu klik <b>Tampilkan</b>.
+                </div>
+            </div>
+        </section>
+
+        <section class="rekom-panels">
+            <div class="card-soft">
+                <div class="card-soft-head">
+                    <h2 class="h2">Rekomendasi Semua Wilayah</h2>
+                    <p class="muted small">
+                        Klik tombol “Tampilkan Semua Wilayah” untuk melihat rekomendasi produk
+                        prioritas pada setiap wilayah.
+                    </p>
+                </div>
+
+                <div id="rekomAll" class="rekom-all-grid">
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            - <b>Yuliani Sinta</b> -
+        </footer>
+    </main>
+
+    <script src="assets/app.js"></script>
+</body>
+
+</html>okee

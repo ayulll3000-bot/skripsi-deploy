@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Data - Sistem Rekomendasi Produk</title>
+
+    <link rel="stylesheet" href="assets/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+
+    <style>
+        .tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .tab-btn {
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: rgba(255, 255, 255, 0.06);
+            color: inherit;
+            padding: 8px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .tab-btn.active {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.28);
+        }
+
+        .section-hidden {
+            display: none !important;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 12px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            margin-left: 6px;
+        }
+    </style>
+</head>
+
+<body data-page="data">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">
+                <span class="brand-icon">📊</span>
+                <div>
+                    <div class="brand-title">Sistem Rekomendasi Produk</div>
+                    <div class="brand-sub">Preferensi Konsumen</div>
+                </div>
+            </div>
+
+            <nav class="nav">
+                <a class="nav-link" href="index.html">Beranda</a>
+                <a class="nav-link active" href="data.html">Data</a>
+                <a class="nav-link" href="analisis.html">Analisis</a>
+                <a class="nav-link" href="rekomendasi.html">Rekomendasi</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-head">
+            <h1 class="h1">Data</h1>
+            <p class="muted">
+                Halaman ini menampilkan <b>Master Data hasil preprocessing</b> dan <b>Input Data baru</b>.
+                Master Data bersifat <i>read-only</i>, sedangkan Input Data dapat dikelola melalui fitur CRUD.
+            </p>
+
+            <div class="tabs" role="tablist" aria-label="Tab Data">
+                <button class="tab-btn active" id="tabMaster" type="button" role="tab" aria-selected="true">
+                    Master Data <span class="badge">read-only</span>
+                </button>
+                <button class="tab-btn" id="tabInput" type="button" role="tab" aria-selected="false">
+                    Input Data <span class="badge">CRUD</span>
+                </button>
+            </div>
+        </div>
+
+        <section id="masterSection">
+            <section class="card-soft">
+                <div class="toolbar">
+                    <div class="toolbar-left">
+                        <button class="btn ghost" id="btnExportMaster">Export CSV (Master)</button>
+
+                        <select id="pageSizeMaster" class="input">
+                            <option value="10">10 / halaman</option>
+                            <option value="25">25 / halaman</option>
+                            <option value="50">50 / halaman</option>
+                            <option value="100">100 / halaman</option>
+                        </select>
+
+                        <select id="filterWilayahMaster" class="input">
+                            <option value="">Wilayah: Semua</option>
+                        </select>
+
+                        <select id="filterJenisMaster" class="input">
+                            <option value="">Jenis Produk: Semua</option>
+                        </select>
+
+                        <select id="filterMerkMaster" class="input">
+                            <option value="">Merk: Semua</option>
+                        </select>
+
+                        <select id="filterUnitPriceMaster" class="input">
+                            <option value="">Kategori Harga: Semua</option>
+                        </select>
+
+                        <input id="filterUkuranInputMaster" class="input" type="text" placeholder="Ukuran" />
+                        <button class="btn ghost" id="resetBtnMaster">Reset Filter</button>
+                    </div>
+
+                    <div class="toolbar-right">
+                        <input id="globalSearchMaster" class="input" type="text"
+                            placeholder="Cari pada seluruh kolom Master Data..." />
+                    </div>
+                </div>
+
+                <div class="muted small" style="margin-top:10px;">
+                    Menampilkan: <b id="showCountMaster">0</b> dari <b id="totalCountMaster">0</b> baris Master Data.
+                </div>
+            </section>
+
+            <section class="card-soft">
+                <div class="table-wrap table-data">
+                    <table class="table table-compact" id="masterTable">
+                        <thead>
+                            <tr id="masterHead">
+                                <th class="col-no">No</th>
+                                <th class="col-tgl">Tanggal</th>
+                                <th class="col-wilayah">Wilayah</th>
+                                <th class="col-jenis">Jenis Produk</th>
+                                <th class="col-merk">Merk</th>
+                                <th class="col-ukuran">Ukuran</th>
+                                <th class="col-qty">Qty</th>
+                                <th class="col-unit">Kategori Harga</th>
+                                <th class="col-pref">Preferensi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="masterBody">
+                            <tr>
+                                <td colspan="9" class="muted">Memuat Master Data...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pager">
+                    <button class="btn ghost" id="firstPageMaster">« First</button>
+                    <button class="btn ghost" id="prevPageMaster">‹ Previous</button>
+                    <div class="pages" id="pagesMaster"></div>
+                    <button class="btn ghost" id="nextPageMaster">Next ›</button>
+                    <button class="btn ghost" id="lastPageMaster">Last »</button>
+                </div>
+            </section>
+        </section>
+
+        <section id="inputSection" class="section-hidden">
+            <section class="card-soft">
+                <div class="toolbar">
+                    <div class="toolbar-left">
+                        <button class="btn" id="btnAddInput">+ Tambah Data</button>
+                        <button class="btn ghost" id="btnExportInput">Export CSV (Input)</button>
+                        <button class="btn ghost" id="resetInputBtn">Reset Input (Hapus semua data input)</button>
+
+                        <select id="pageSizeInput" class="input">
+                            <option value="10">10 / halaman</option>
+                            <option value="25">25 / halaman</option>
+                            <option value="50">50 / halaman</option>
+                            <option value="100">100 / halaman</option>
+                        </select>
+
+                        <select id="filterWilayahInput" class="input">
+                            <option value="">Wilayah: Semua</option>
+                        </select>
+
+                        <select id="filterJenisInput" class="input">
+                            <option value="">Jenis Produk: Semua</option>
+                        </select>
+
+                        <select id="filterMerkInput" class="input">
+                            <option value="">Merk: Semua</option>
+                        </select>
+
+                        <select id="filterUnitPriceInput" class="input">
+                            <option value="">Kategori Harga: Semua</option>
+                        </select>
+
+                        <input id="filterUkuranInputInput" class="input" type="text" placeholder="Ukuran" />
+                        <button class="btn ghost" id="resetBtnInput">Reset Filter</button>
+                    </div>
+
+                    <div class="toolbar-right">
+                        <input id="globalSearchInput" class="input" type="text"
+                            placeholder="Cari pada seluruh kolom Input Data..." />
+                    </div>
+                </div>
+
+                <div class="muted small" style="margin-top:10px;">
+                    Menampilkan: <b id="showCountInput">0</b> dari <b id="totalCountInput">0</b> baris Input Data.
+                </div>
+            </section>
+
+            <section class="card-soft">
+                <div class="table-wrap table-data">
+                    <table class="table table-compact" id="inputTable">
+                        <thead>
+                            <tr id="inputHead">
+                                <th class="col-no">No</th>
+                                <th class="col-tgl">Tanggal</th>
+                                <th class="col-wilayah">Wilayah</th>
+                                <th class="col-jenis">Jenis Produk</th>
+                                <th class="col-merk">Merk</th>
+                                <th class="col-ukuran">Ukuran</th>
+                                <th class="col-qty">Qty</th>
+                                <th class="col-unit">Kategori Harga</th>
+                                <th class="col-pref">Preferensi</th>
+                                <th class="col-aksi">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inputBody">
+                            <tr>
+                                <td colspan="10" class="muted">Belum ada Input Data. Klik <b>Tambah Data</b>.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="pager">
+                    <button class="btn ghost" id="firstPageInput">« First</button>
+                    <button class="btn ghost" id="prevPageInput">‹ Previous</button>
+                    <div class="pages" id="pagesInput"></div>
+                    <button class="btn ghost" id="nextPageInput">Next ›</button>
+                    <button class="btn ghost" id="lastPageInput">Last »</button>
+                </div>
+            </section>
+        </section>
+
+        <div class="modal-overlay" id="crudOverlay" hidden>
+            <div class="modal-invoice" role="dialog" aria-modal="true" aria-labelledby="crudTitle">
+                <div class="modal-invoice__top">
+                    <div class="inv-head">
+                        <div class="inv-brand">
+                            <div class="inv-brand__name">Sistem Rekomendasi Produk</div>
+                            <div class="inv-brand__sub">Preferensi Konsumen</div>
+                        </div>
+
+                        <div class="inv-title">
+                            <div class="inv-title__big" id="crudTitle">FORM INPUT DATA</div>
+                            <div class="inv-title__meta" id="crudModeText">Tambah / Edit Data (Input)</div>
+                        </div>
+
+                        <button class="inv-close" id="crudCloseBtn" type="button" aria-label="Tutup">✕</button>
+                    </div>
+                </div>
+
+                <div class="modal-invoice__body">
+                    <div class="inv-box">
+                        <div class="inv-box__grid">
+                            <div class="inv-field">
+                                <div class="inv-label">Tanggal</div>
+                                <input class="input inv-input" type="date" id="fTgl" />
+                            </div>
+
+                            <div class="inv-field">
+                                <div class="inv-label">Wilayah</div>
+                                <input class="input inv-input" type="text" id="fDelivery"
+                                    placeholder="Contoh: PEKANBARU" />
+                            </div>
+
+                            <div class="inv-field">
+                                <div class="inv-label">Jenis Produk</div>
+                                <select class="input inv-input" id="fJenis">
+                                    <option value="">Pilih...</option>
+                                    <option value="SPROCKET">SPROCKET</option>
+                                    <option value="CHAIN">CHAIN</option>
+                                </select>
+                            </div>
+
+                            <div class="inv-field">
+                                <div class="inv-label">Merk</div>
+                                <input class="input inv-input" type="text" id="fMerk"
+                                    placeholder="Contoh: ABLE / KANA / REXTON / NO BRAND" />
+                            </div>
+
+                            <div class="inv-field">
+                                <div class="inv-label">Ukuran</div>
+                                <input class="input inv-input" type="text" id="fUkuran" placeholder="Contoh: 80X2R" />
+                            </div>
+
+                            <div class="inv-field">
+                                <div class="inv-label">Qty</div>
+                                <input class="input inv-input" type="number" id="fQty" min="0" step="1"
+                                    placeholder="Contoh: 5" />
+                            </div>
+
+                            <div class="inv-field">
+                                <div class="inv-label">Harga</div>
+                                <input class="input inv-input" type="number" id="fUnitPriceNum" min="0" step="1"
+                                    placeholder="Contoh: 1500000" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-invoice__foot">
+                    <div class="inv-actions">
+                        <button class="btn ghost" id="crudCancelBtn" type="button">Batal</button>
+                        <button class="btn" id="crudSaveBtn" type="button">Simpan</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            - <b>Yuliani Sinta</b> -
+        </footer>
+    </main>
+
+    <script src="assets/app.js"></script>
+</body>
+
+</html>

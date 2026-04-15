@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Analisis - Sistem Rekomendasi Produk</title>
+
+    <link rel="stylesheet" href="assets/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+
+    <style>
+        .analysis-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .analysis-grid {
+            display: grid;
+            grid-template-columns: 1.05fr 1.95fr;
+            gap: 16px;
+            align-items: stretch;
+        }
+
+        .analysis-full {
+            grid-column: 1 / -1;
+        }
+
+        .chart-box-sm {
+            height: 300px;
+        }
+
+        .chart-box-md {
+            height: 340px;
+        }
+
+        .chart-box-lg {
+            height: 520px;
+        }
+
+        .chart-wrap canvas {
+            width: 100% !important;
+            height: 100% !important;
+        }
+
+        @media (max-width: 1024px) {
+            .analysis-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-box-lg {
+                height: 620px;
+            }
+        }
+
+        @media (max-width: 520px) {
+            .chart-box-lg {
+                height: 620px;
+            }
+        }
+    </style>
+</head>
+
+<body data-page="analisis">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">
+                <span class="brand-icon">📊</span>
+                <div>
+                    <div class="brand-title">Sistem Rekomendasi Produk</div>
+                    <div class="brand-sub">Preferensi Konsumen</div>
+                </div>
+            </div>
+
+            <nav class="nav">
+                <a class="nav-link" href="index.html">Beranda</a>
+                <a class="nav-link" href="data.html">Data</a>
+                <a class="nav-link active" href="analisis.html">Analisis</a>
+                <a class="nav-link" href="rekomendasi.html">Rekomendasi</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-head analysis-head">
+            <div>
+                <h1 class="h1">Analisis</h1>
+                <p class="muted">Visualisasi pola transaksi dan kecenderungan pembelian berdasarkan data historis.</p>
+            </div>
+            <div class="muted small" id="anaSourceInfo">Sumber: memuat...</div>
+        </div>
+
+        <div class="analysis-grid">
+            <section class="card-soft">
+                <div class="card-soft-head">
+                    <h2 class="h2">Distribusi Preferensi</h2>
+                    <p class="muted small">Perbandingan jumlah transaksi Diminati dan Tidak Diminati.</p>
+                </div>
+                <div class="chart-wrap chart-box-sm">
+                    <canvas id="chartPreferensi"></canvas>
+                </div>
+            </section>
+
+            <section class="card-soft">
+                <div class="card-soft-head">
+                    <h2 class="h2">Distribusi Jenis Produk</h2>
+                    <p class="muted small">Frekuensi transaksi berdasarkan jenis produk.</p>
+                </div>
+                <div class="chart-wrap chart-box-md">
+                    <canvas id="chartJenis"></canvas>
+                </div>
+            </section>
+
+            <section class="card-soft analysis-full">
+                <div class="card-soft-head">
+                    <h2 class="h2">Distribusi Transaksi per Wilayah</h2>
+                    <p class="muted small">Menampilkan seluruh wilayah pada data.</p>
+                </div>
+                <div class="chart-wrap chart-box-lg">
+                    <canvas id="chartWilayah"></canvas>
+                </div>
+            </section>
+
+            <section class="card-soft analysis-full">
+                <div class="card-soft-head">
+                    <h2 class="h2">Distribusi Transaksi Berdasarkan Merek</h2>
+                    <p class="muted small">Perbandingan jumlah transaksi pada masing-masing merek produk.</p>
+                </div>
+                <div class="chart-wrap chart-box-lg">
+                    <canvas id="chartMerk"></canvas>
+                </div>
+            </section>
+
+            <section class="card-soft analysis-full">
+                <div class="card-soft-head">
+                    <h2 class="h2">Distribusi Kategori Harga</h2>
+                    <p class="muted small">Kategori harga: Rendah, Sedang, dan Tinggi.</p>
+                </div>
+                <div class="chart-wrap chart-box-md">
+                    <canvas id="chartUnitPrice"></canvas>
+                </div>
+            </section>
+        </div>
+
+        <footer class="footer">
+            - <b>Yuliani Sinta</b> -
+        </footer>
+    </main>
+
+    <script src="assets/app.js"></script>
+</body>
+
+</html>

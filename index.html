@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dashboard Rekomendasi Produk</title>
+
+    <link rel="stylesheet" href="assets/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+</head>
+
+<body data-page="dashboard">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand">
+                <span class="brand-icon">📊</span>
+                <div>
+                    <div class="brand-title">Sistem Rekomendasi Produk</div>
+                    <div class="brand-sub">Preferensi Konsumen</div>
+                </div>
+            </div>
+
+            <nav class="nav">
+                <a class="nav-link active" href="index.html">Beranda</a>
+                <a class="nav-link" href="data.html">Data</a>
+                <a class="nav-link" href="analisis.html">Analisis</a>
+                <a class="nav-link" href="rekomendasi.html">Rekomendasi</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="page-head">
+            <h1 class="h1">Dashboard</h1>
+            <p class="muted">
+                Ringkasan data historis penjualan dan preferensi pembelian produk pada
+                <b>PT. Buana Rantai Berkat Abadi</b>.
+            </p>
+        </div>
+
+        <section class="grid-cards" id="cardsRingkasan">
+            <div class="card">
+                <div class="card-label">Total Data</div>
+                <div class="card-value" id="statTotal">-</div>
+            </div>
+            <div class="card">
+                <div class="card-label">Diminati</div>
+                <div class="card-value green" id="statDiminati">-</div>
+            </div>
+            <div class="card">
+                <div class="card-label">Tidak Diminati</div>
+                <div class="card-value red" id="statTidak">-</div>
+            </div>
+            <div class="card">
+                <div class="card-label">Persentase Diminati</div>
+                <div class="card-value" id="statPersen">-</div>
+            </div>
+        </section>
+
+        <section class="grid-dual">
+            <div class="card-soft">
+                <div class="card-soft-head">
+                    <h2 class="h2">Distribusi Preferensi Konsumen</h2>
+                    <p class="muted small">Perbandingan jumlah transaksi Diminati dan Tidak Diminati.</p>
+                </div>
+
+                <div class="chart-wrap chart-center chart-mid">
+                    <canvas id="chartPreferensiMini"></canvas>
+                </div>
+            </div>
+
+            <div class="card-soft">
+                <div class="card-soft-head">
+                    <h2 class="h2">Top 5 Produk Paling Diminati</h2>
+                    <p class="muted small">Berdasarkan frekuensi produk pada kategori Diminati.</p>
+                </div>
+
+                <div class="table-wrap table-top5">
+                    <table class="table table-compact" id="tableTopProduk">
+                        <thead>
+                            <tr>
+                                <th class="col-no">No</th>
+                                <th class="col-produk">Produk</th>
+                                <th class="col-jumlah">Jumlah</th>
+                            </tr>
+                        </thead>
+                        <tbody id="topProdukBody">
+                            <tr>
+                                <td colspan="3" class="muted">Memuat data...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="card-soft full">
+            <div class="card-soft-head">
+                <h2 class="h2">Distribusi Transaksi per Wilayah</h2>
+                <p class="muted small">Menampilkan seluruh wilayah pada data historis penjualan.</p>
+            </div>
+            <div class="chart-wrap chart-scroll-x chart-short">
+                <canvas id="chartWilayahDashboard"></canvas>
+            </div>
+        </section>
+
+        <footer class="footer">
+            - <b>Yuliani Sinta</b> -
+        </footer>
+    </main>
+
+    <script src="assets/app.js"></script>
+</body>
+
+</html>
